@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universitas Cakrawala Sains — Kampus Modern &amp; Inspiratif</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #3b1838;
+    --plum-2: #5b2556;
+    --rose: #e86f9c;
+    --blush: #ffd6e5;
+    --champagne: #f6c98d;
+    --cream: #fff7fa;
+    --hero-bg:
+      radial-gradient(circle at 82% 24%, rgba(255, 224, 236, 0.55), transparent 36%),
+      radial-gradient(circle at 18% 78%, rgba(246, 201, 141, 0.35), transparent 42%),
+      linear-gradient(135deg, #2d1230 0%, #6d285c 46%, #d96b94 82%, #f4b89c 100%);
+    --kaca: rgba(255, 255, 255, 0.2);
+    --garis-kaca: rgba(255, 255, 255, 0.35);
+    --cahaya-svg: #ffe8f0;
+  }
+  [data-bs-theme=dark] {
+    --plum: #1b0b1d;
+    --plum-2: #2d1230;
+    --hero-bg:
+      radial-gradient(circle at 80% 25%, rgba(232, 111, 156, 0.28), transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(246, 201, 141, 0.16), transparent 45%),
+      linear-gradient(145deg, #110614 0%, #26102d 55%, #471d46 100%);
+    --kaca: rgba(34, 15, 38, 0.58);
+    --garis-kaca: rgba(255, 198, 220, 0.22);
+    --cahaya-svg: #f6c98d;
+  }
+
+  * { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--bs-body-bg);
+    overflow-x: hidden;
+  }
+  .judul-serif { font-family: 'Playfair Display', Georgia, serif; }
+  h1, h2, h3, .angka { letter-spacing: -0.02em; }
+  section { scroll-margin-top: 84px; }
+
+  /* Navbar */
+  .navbar {
+    background: rgba(45, 18, 48, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 214, 229, 0.16);
+  }
+
+  /* Hero Editorial Split */
+  .hero {
+    background: var(--hero-bg);
+    min-height: 92vh;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 4.5rem 0 6.5rem;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(12px);
+    pointer-events: none;
+    animation: mengambang 9s ease-in-out infinite;
+  }
+  .orb-1 { width: 320px; height: 320px; top: -80px; right: 6%; background: rgba(255, 226, 236, 0.22); }
+  .orb-2 { width: 220px; height: 220px; bottom: 8%; left: -50px; background: rgba(246, 201, 141, 0.22); animation-delay: -4s; }
+  @keyframes mengambang {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-18px) scale(1.04); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.45rem);
+    line-height: 1.08;
+    font-weight: 800;
+    text-shadow: 0 10px 32px rgba(28, 7, 30, 0.35);
+  }
+  .pill-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    background: var(--kaca);
+    border: 1px solid var(--garis-kaca);
+    backdrop-filter: blur(10px);
+    font-size: .88rem;
+    font-weight: 600;
+  }
+  .hero-panel {
+    background: var(--kaca);
+    border: 1px solid var(--garis-kaca);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 2rem;
+    box-shadow: 0 24px 60px rgba(26, 6, 29, 0.28);
+  }
+  .hero-wave {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    width: 100%; height: 115px;
+    z-index: 2;
+  }
+
+  /* Buttons */
+  .btn-rose {
+    background: linear-gradient(135deg, #ff8ab5, #f6c98d);
+    color: #290d29;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 12px 26px rgba(255, 138, 181, 0.35);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn-rose:hover {
+    color: #290d29;
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 16px 32px rgba(246, 201, 141, 0.45);
+  }
+
+  /* Stats Floating */
+  .stats-wrap { margin-top: -54px; position: relative; z-index: 5; }
+  .stats-card {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1.6rem;
+    box-shadow: 0 22px 50px rgba(91, 37, 86, 0.12);
+  }
+  .angka { font-size: clamp(1.9rem, 3.8vw, 2.75rem); font-weight: 800; color: var(--rose); line-height: 1.1; }
+
+  /* Cards & Bento */
+  .teks-aksen { color: var(--rose); }
+  .kartu-cantik, .prodi, .step-card, .testi-card {
+    border-radius: 1.35rem;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .kartu-cantik:hover, .prodi:hover, .testi-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--rose);
+    box-shadow: 0 18px 36px rgba(139, 58, 118, 0.13);
+  }
+  .ikon-rose {
+    width: 56px; height: 56px;
+    border-radius: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(232, 111, 156, 0.18), rgba(246, 201, 141, 0.25));
+    font-size: 1.65rem;
+  }
+
+  /* Filter Pills */
+  #filter .nav-link {
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    padding: .48rem 1.15rem;
+  }
+  #filter .nav-link.active {
+    background: linear-gradient(135deg, #d96b94, #e9a37c);
+    color: #260b26;
+    border-color: transparent;
+  }
+
+  /* Fasilitas Asimetris */
+  .fasilitas-box {
+    min-height: 215px;
+    border-radius: 1.4rem;
+    padding: 1.8rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform .25s ease;
+  }
+  .fasilitas-box:hover { transform: scale(1.015); }
+  .fasilitas-box .bg-glyph {
+    position: absolute;
+    right: -8px; top: -18px;
+    font-size: 6.2rem;
+    opacity: 0.18;
+    transform: rotate(-10deg);
+  }
+
+  /* Timeline Badge */
+  .no-step {
+    width: 38px; height: 38px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d96b94, #f6c98d);
+    color: #290d29;
+    font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: .9rem;
+  }
+
+  /* News Carousel */
+  .berita { min-height: 330px; }
+
+  /* CTA Banner */
+  .cta-cantik {
+    border-radius: 1.9rem;
+    background: linear-gradient(125deg, #3b1838 0%, #8b366d 55%, #e88ca8 125%);
+    color: #fff;
+    box-shadow: 0 24px 55px rgba(59, 24, 56, 0.22);
+  }
+
+  /* Footer */
+  .footer-kampus { background: var(--plum); color: #f3dce6; }
+  .footer-kampus a { color: #ffe3ee; text-decoration: none; }
+  .footer-kampus a:hover { color: var(--champagne); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.tampil { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .kartu-cantik, .prodi, .fasilitas-box, .testi-card, .reveal { animation: none; transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container py-1">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <span>🌸</span> <span class="judul-serif fs-5">Cakrawala Sains</span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-3 gap-lg-1">
+        <li><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+        <li><a class="nav-link" href="#program">Program Studi</a></li>
+        <li><a class="nav-link" href="#alur">Alur PMB</a></li>
+        <li><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+        <li><a class="nav-link" href="#kabar">Berita</a></li>
+      </ul>
+      <div class="d-flex gap-2 mt-2 mt-lg-0">
+        <button id="tombolTema" class="btn btn-outline-light btn-sm rounded-pill px-3"></button>
+        <button class="btn btn-rose btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#daftar">Daftar PMB</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BARU: Split Editorial + Glass Showcase -->
+<header class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container position-relative" style="z-index:3;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="pill-hero mb-3">🌷 PMB 2027/2028 • Gelombang 1 Terbuka</div>
+        <h1 class="mb-3">
+          Ruang tumbuh <span class="judul-serif fst-italic fw-bold" style="color:var(--champagne)">cerdas</span> &amp; berdaya cipta
+        </h1>
+        <p class="fs-5 opacity-95 col-xl-11 mb-4">
+          Universitas Cakrawala Sains memadukan riset modern, mentor inspiratif, dan komunitas inklusif. Penutupan jalur beasiswa dalam <strong class="text-warning" id="sisa"></strong> hari.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <button class="btn btn-rose btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#daftar">Daftar Sekarang</button>
+          <a class="btn btn-outline-light btn-lg rounded-pill px-4" href="#program">Lihat Program Studi</a>
+        </div>
+        <div class="row g-3 pt-2 small">
+          <div class="col-sm-4"><div class="p-3 rounded-4" style="background:var(--kaca);border:1px solid var(--garis-kaca)">✨ <strong>Beasiswa Merit</strong><br><span class="opacity-75">Potongan UKT hingga 100%</span></div></div>
+          <div class="col-sm-4"><div class="p-3 rounded-4" style="background:var(--kaca);border:1px solid var(--garis-kaca)">🎨 <strong>Studio &amp; Lab</strong><br><span class="opacity-75">Akses riset sejak semester 1</span></div></div>
+          <div class="col-sm-4"><div class="p-3 rounded-4" style="background:var(--kaca);border:1px solid var(--garis-kaca)">🤝 <strong>Career Hub</strong><br><span class="opacity-75">Pendampingan magang &amp; karier</span></div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-panel p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-dark px-3 py-2" style="background:var(--champagne)">Paviliun Kampus</span>
+            <span class="small opacity-75">Akreditasi Unggul</span>
+          </div>
+          <!-- Ilustrasi SVG Kubah & Cahaya Senja -->
+          <svg viewBox="0 0 420 210" class="w-100 rounded-4 mb-3" style="background:rgba(33,10,36,0.35)" aria-hidden="true">
+            <circle cx="325" cy="64" r="34" fill="var(--cahaya-svg)" opacity="0.92"/>
+            <path d="M40 190 Q40 68 185 68 Q330 68 330 190 Z" fill="#2c1130"/>
+            <path d="M115 190 Q185 110 255 190 Z" fill="#6b2b5e"/>
+            <rect x="75" y="135" width="22" height="40" rx="11" fill="#ffd6e5" opacity="0.7"/>
+            <rect x="174" y="132" width="22" height="43" rx="11" fill="#f6c98d" opacity="0.85"/>
+            <rect x="273" y="135" width="22" height="40" rx="11" fill="#ffd6e5" opacity="0.7"/>
+            <rect x="0" y="188" width="420" height="22" fill="#1d0921"/>
+          </svg>
+          <h2 class="h4 judul-serif mb-2">Kampus yang ramah untuk setiap potensi</h2>
+          <p class="small opacity-85 mb-3">Mulai dari analitik data, desain digital, hingga kebijakan publik—semua didampingi dosen praktisi.</p>
+          <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light border-opacity-25 small">
+            <span>Konsultasi Admisi</span>
+            <button class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#daftar">Jadwalkan →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--bs-body-bg)" d="M0,64 C280,120 520,10 860,62 C1120,102 1290,54 1440,26 L1440,120 L0,120 Z"></path>
+  </svg>
+</header>
+
+<main>
+  <!-- Floating Stats -->
+  <div class="container stats-wrap mb-5">
+    <div class="stats-card p-4 p-md-5">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3"><div class="angka" data-n="5800" data-s="+">0</div><div class="text-body-secondary fw-semibold small mt-1">Mahasiswa Aktif</div></div>
+        <div class="col-6 col-md-3"><div class="angka" data-n="6">0</div><div class="text-body-secondary fw-semibold small mt-1">Program Studi</div></div>
+        <div class="col-6 col-md-3"><div class="angka" data-n="240" data-s="+">0</div><div class="text-body-secondary fw-semibold small mt-1">Dosen &amp; Mentor</div></div>
+        <div class="col-6 col-md-3"><div class="angka" data-n="94" data-s="%">0</div><div class="text-body-secondary fw-semibold small mt-1">Lulusan Berkarier</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keunggulan -->
+  <section id="keunggulan" class="container py-5 reveal">
+    <div class="text-center col-lg-7 mx-auto mb-5">
+      <span class="text-uppercase fw-bold small teks-aksen">Keunggulan Kampus</span>
+      <h2 class="judul-serif display-6 fw-bold mt-2">Belajar terasa lebih hidup &amp; terarah</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="kartu-cantik p-4 h-100"><div class="ikon-rose mb-3">🌷</div><h3 class="h5 fw-bold">Lingkungan Inklusif</h3><p class="text-body-secondary mb-0">Ruang diskusi terbuka, mentor suportif, dan komunitas lintas disiplin yang saling menguatkan.</p></div></div>
+      <div class="col-md-4"><div class="kartu-cantik p-4 h-100"><div class="ikon-rose mb-3">💡</div><h3 class="h5 fw-bold">Riset &amp; Portofolio</h3><p class="text-body-secondary mb-0">Setiap mata kuliah mendorong proyek nyata sehingga lulusan punya rekam jejak kuat sejak kuliah.</p></div></div>
+      <div class="col-md-4"><div class="kartu-cantik p-4 h-100"><div class="ikon-rose mb-3">🎀</div><h3 class="h5 fw-bold">Beasiswa Beragam</h3><p class="text-body-secondary mb-0">Skema beasiswa prestasi akademik, kepemimpinan, seni, dan riset terapan dengan proses transparan.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Program Studi + Pencarian -->
+  <section id="program" class="container py-5 reveal">
+    <div class="row align-items-end g-3 mb-4">
+      <div class="col-lg-5">
+        <span class="text-uppercase fw-bold small teks-aksen">Akademik</span>
+        <h2 class="judul-serif display-6 fw-bold mt-1 mb-0">Pilih program studimu</h2>
+      </div>
+      <div class="col-lg-7 d-flex flex-wrap justify-content-lg-end gap-2 align-items-center">
+        <div class="nav nav-pills gap-2" id="filter">
+          <button class="nav-link active" data-f="semua">Semua</button>
+          <button class="nav-link" data-f="tek">Teknologi</button>
+          <button class="nav-link" data-f="eko">Ekonomi</button>
+          <button class="nav-link" data-f="sos">Sosial &amp; Bahasa</button>
+        </div>
+        <input id="cariProdi" class="form-control rounded-pill" style="max-width:220px" placeholder="Cari jurusan...">
+      </div>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <!-- Bagian Baru: Alur Pendaftaran -->
+  <section id="alur" class="container py-5 reveal">
+    <div class="mb-4">
+      <span class="text-uppercase fw-bold small teks-aksen">Langkah Mudah</span>
+      <h2 class="judul-serif display-6 fw-bold mt-1">Alur pendaftaran mahasiswa baru</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3"><div class="step-card p-4 h-100"><div class="no-step">1</div><h3 class="h6 fw-bold">Isi Formulir</h3><p class="small text-body-secondary mb-0">Pilih program studi dan lengkapi data awal secara daring.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="step-card p-4 h-100"><div class="no-step">2</div><h3 class="h6 fw-bold">Unggah Portofolio</h3><p class="small text-body-secondary mb-0">Sertakan rapor, sertifikat lomba, atau karya terbaikmu.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="step-card p-4 h-100"><div class="no-step">3</div><h3 class="h6 fw-bold">Sesi Wawancara</h3><p class="small text-body-secondary mb-0">Diskusi santai mengenai minat, rencana studi, dan beasiswa.</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="step-card p-4 h-100"><div class="no-step">4</div><h3 class="h6 fw-bold">Daftar Ulang</h3><p class="small text-body-secondary mb-0">Terima surat penerimaan dan bergabung di orientasi kampus.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Fasilitas Asimetris -->
+  <section id="fasilitas" class="container py-5 reveal">
+    <div class="mb-4">
+      <span class="text-uppercase fw-bold small teks-aksen">Fasilitas</span>
+      <h2 class="judul-serif display-6 fw-bold mt-1">Sudut favorit mahasiswa</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7"><div class="fasilitas-box" style="background:linear-gradient(135deg,#471947,#b34b85)"><span class="bg-glyph">💻</span><h3 class="h4 fw-bold">Innovation &amp; AI Studio</h3><p class="mb-0 opacity-90">Laboratorium komputasi, riset data, dan ruang kolaborasi proyek teknologi.</p></div></div>
+      <div class="col-lg-5"><div class="fasilitas-box" style="background:linear-gradient(135deg,#7c2d5c,#e08c6b)"><span class="bg-glyph">📚</span><h3 class="h4 fw-bold">Perpustakaan &amp; Lounge</h3><p class="mb-0 opacity-90">Koleksi jurnal digital, sudut baca tenang, dan area diskusi kelompok.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Berita & Agenda -->
+  <section id="kabar" class="container py-5 reveal">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <span class="text-uppercase fw-bold small teks-aksen">Kabar Kampus</span>
+        <h2 class="judul-serif display-6 fw-bold mt-1 mb-3">Berita &amp; prestasi</h2>
+        <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white shadow" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="berita p-4 p-md-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#3b1838,#c45c8a)"><span class="badge rounded-pill text-dark align-self-start mb-2" style="background:var(--champagne)">Prestasi</span><h3 class="judul-serif">Tim mahasiswi raih juara inovasi digital</h3><p class="mb-0 opacity-90">Aplikasi edukasi literasi keuangan mereka memenangkan kompetisi nasional.</p></div></div>
+            <div class="carousel-item"><div class="berita p-4 p-md-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#5a224e,#df8a6c)"><span class="badge rounded-pill bg-light text-dark align-self-start mb-2">Fasilitas</span><h3 class="judul-serif">Studio media &amp; podcast resmi dibuka</h3><p class="mb-0 opacity-90">Terbuka untuk produksi konten edukasi, siaran kampus, dan tugas akhir.</p></div></div>
+            <div class="carousel-item"><div class="berita p-4 p-md-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#2a1438,#79468c)"><span class="badge rounded-pill bg-light text-dark align-self-start mb-2">Komunitas</span><h3 class="judul-serif">Program mentor alumni lintas angkatan</h3><p class="mb-0 opacity-90">Pendampingan review CV, portofolio, dan persiapan wawancara kerja.</p></div></div>
+          </div>
+          <button class="carousel-control-prev" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <span class="text-uppercase fw-bold small teks-aksen">Jadwal</span>
+        <h2 class="judul-serif display-6 fw-bold mt-1 mb-3">Agenda terdekat</h2>
+        <div class="accordion shadow-sm rounded-4 overflow-hidden" id="agenda">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button fw-semibold" data-bs-toggle="collapse" data-bs-target="#a1">15 Januari 2027: Campus Open Day</button></h3><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda"><div class="accordion-body">Tur paviliun, sesi tanya jawab jurusan, dan pameran karya mahasiswa.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" data-bs-toggle="collapse" data-bs-target="#a2">20 Februari 2027: Workshop AI &amp; Desain</button></h3><div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Praktik merancang antarmuka dan alur kerja kreatif berbantuan AI.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" data-bs-toggle="collapse" data-bs-target="#a3">31 Maret 2027: Penutupan Gelombang 1</button></h3><div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Batas akhir pengumpulan berkas pendaftaran dan jalur beasiswa.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="container py-5 reveal">
+    <div class="row g-4">
+      <div class="col-md-6"><div class="testi-card p-4 h-100"><p class="judul-serif fs-5 fst-italic mb-3">“Dosen-dosennya terbuka banget buat diskusi riset, dan fasilitas labnya bikin tugas akhir terasa jauh lebih terarah.”</p><div class="fw-bold">Nadia Kusuma</div><div class="small text-body-secondary">Mahasiswi Sistem Informasi • Angkatan 2024</div></div></div>
+      <div class="col-md-6"><div class="testi-card p-4 h-100"><p class="judul-serif fs-5 fst-italic mb-3">“Dari kelas manajemen proyek sampai inkubator kampus, aku dapat banyak relasi yang bantu bangun bisnis pertama.”</p><div class="fw-bold">Clarissa Putri</div><div class="small text-body-secondary">Alumni Manajemen • Product Analyst</div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container py-4 reveal">
+    <div class="cta-cantik p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+      <div>
+        <h2 class="judul-serif fw-bold mb-1">Siap menuliskan bab barumu?</h2>
+        <p class="mb-0 opacity-90">Daftar Gelombang 1 sekarang atau konsultasikan pilihan jurusanmu.</p>
+      </div>
+      <button class="btn btn-rose btn-lg rounded-pill px-4 flex-shrink-0" data-bs-toggle="modal" data-bs-target="#daftar">Daftar Sekarang</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-kampus pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+      <div class="col-lg-5"><h3 class="judul-serif fw-bold text-white mb-2">🌸 Universitas Cakrawala Sains</h3><p class="small mb-0 opacity-85">Kampus modern dengan nuansa hangat, riset kolaboratif, dan dukungan karier berkelanjutan.</p></div>
+      <div class="col-6 col-lg-3"><h4 class="h6 fw-bold text-white">Tautan</h4><ul class="list-unstyled small d-grid gap-1 mb-0"><li><a href="#keunggulan">Keunggulan</a></li><li><a href="#program">Program Studi</a></li><li><a href="#alur">Alur PMB</a></li><li><a href="#fasilitas">Fasilitas</a></li></ul></div>
+      <div class="col-6 col-lg-4"><h4 class="h6 fw-bold text-white">Admisi</h4><ul class="list-unstyled small d-grid gap-1 mb-0"><li>Jl. Cakrawala Raya No. 45</li><li>admisi@cakrawalasains.ac.id</li><li>+62 812-0000-2027</li></ul></div>
+    </div>
+    <div class="text-center small pt-3 opacity-75">© 2026 Universitas Cakrawala Sains — Contoh desain. Nama, angka, dan cerita bersifat fiktif.</div>
+  </div>
+</footer>
+
+<!-- Modal Info -->
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0 pb-0"><h3 class="modal-title fs-4 fw-bold" id="namaProdi"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body" id="prospek"></div>
+      <div class="modal-footer border-0 pt-0"><button class="btn btn-rose rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#daftar">Daftar di prodi ini</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Daftar -->
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content rounded-4" id="formDaftar" novalidate>
+      <div class="modal-header border-0 pb-0"><h3 class="modal-title fs-5 fw-bold" id="judulDaftar">Formulir Pendaftaran PMB</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body">
+        <label class="form-label fw-semibold" for="nama">Nama lengkap</label><input class="form-control mb-3" id="nama" required>
+        <label class="form-label fw-semibold" for="email">Email aktif</label><input class="form-control mb-3" id="email" type="email" required>
+        <label class="form-label fw-semibold" for="pilih">Program studi</label><select class="form-select" id="pilih" required></select>
+      </div>
+      <div class="modal-footer border-0 pt-0"><button class="btn btn-rose rounded-pill w-100">Kirim Pendaftaran</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast align-items-center text-bg-dark border-0 rounded-4" id="toast" role="status">
+    <div class="d-flex"><div class="toast-body fw-semibold">🌷 Pendaftaran tercatat (simulasi lokal, belum dikirim ke server).</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+const prodi = [
+  ['tek', '💻', 'Sistem Informasi', 'Menjembatani strategi bisnis, UX, dan arsitektur sistem digital.', 'Product analyst, IT consultant, UX researcher'],
+  ['tek', '✨', 'Teknik Informatika', 'Membangun aplikasi web, kecerdasan buatan, dan rekayasa perangkat lunak.', 'Software engineer, frontend architect, AI engineer'],
+  ['eko', '🌷', 'Manajemen', 'Mengasah kepemimpinan, strategi merek, dan pengembangan usaha.', 'Brand manager, entrepreneur, growth strategist'],
+  ['eko', '📊', 'Akuntansi', 'Analisis laporan keuangan, audit modern, dan tata kelola bisnis.', 'Financial analyst, auditor, tax specialist'],
+  ['sos', '🎙️', 'Ilmu Komunikasi', 'Komunikasi strategis, public relations, dan produksi media kreatif.', 'PR specialist, creative director, content strategist'],
+  ['sos', '📚', 'Pendidikan Bahasa Inggris', 'Pengajaran bahasa komunikatif, kurikulum digital, dan penerjemahan.', 'Educator, curriculum designer, translator']
+];
+
+let filterAktif = 'semua';
+
+function tampil() {
+  const q = $('cariProdi').value.trim().toLowerCase();
+  const hasil = prodi
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => (filterAktif === 'semua' || p[0] === filterAktif) && (!q || p[2].toLowerCase().includes(q) || p[3].toLowerCase().includes(q)));
+
+  $('kartu').innerHTML = hasil.length
+    ? hasil.map(({ p, i }) => `
+      <div class="col-sm-6 col-lg-4">
+        <button class="card prodi h-100 w-100 text-start p-4" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+          <span class="ikon-rose mb-3" aria-hidden="true">${p[1]}</span>
+          <span class="h5 d-block fw-bold mb-2">${p[2]}</span>
+          <span class="text-body-secondary small">${p[3]}</span>
+          <span class="mt-3 fw-semibold small teks-aksen">Lihat prospek karier →</span>
+        </button>
+      </div>`).join('')
+    : '<div class="col-12 text-center py-4 text-body-secondary">Program studi tidak ditemukan.</div>';
+}
+
+$('filter').onclick = e => {
+  const tombol = e.target.closest('[data-f]');
+  if (!tombol) return;
+  filterAktif = tombol.dataset.f;
+  for (const b of $('filter').children) b.classList.toggle('active', b === tombol);
+  tampil();
+};
+$('cariProdi').oninput = tampil;
+
+$('kartu').onclick = e => {
+  const kartu = e.target.closest('[data-i]');
+  if (!kartu) return;
+  const p = prodi[kartu.dataset.i];
+  $('namaProdi').textContent = `${p[1]} ${p[2]}`;
+  $('prospek').innerHTML = `<p class="text-body-secondary">${p[3]}</p><div class="p-3 rounded-3 bg-body-tertiary"><strong>Prospek karier:</strong><br>${p[4]}.</div>`;
+  $('pilih').value = p[2];
+};
+
+$('pilih').innerHTML = '<option value="">Pilih program studi</option>' + prodi.map(p => `<option>${p[2]}</option>`).join('');
+
+$('sisa').textContent = Math.max(0, Math.ceil((new Date('2027-03-31T23:59:59') - Date.now()) / 86400000));
+
+const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+  if (!d.isIntersecting) return;
+  amati.unobserve(d.target);
+  const el = d.target, mulai = performance.now();
+  const jalan = t => {
+    const k = Math.max(0, Math.min((t - mulai) / 1400, 1));
+    el.textContent = Math.round(el.dataset.n * k).toLocaleString('id-ID') + (el.dataset.s || '');
+    if (k < 1) requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+}));
+document.querySelectorAll('[data-n]').forEach(el => amati.observe(el));
+
+const revealObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('tampil'); revealObs.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+$('formDaftar').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  bootstrap.Modal.getInstance($('daftar')).hide();
+  form.reset();
+  form.classList.remove('was-validated');
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+};
+
+function aturTema(mode) {
+  document.documentElement.dataset.bsTheme = mode;
+  $('tombolTema').textContent = mode === 'dark' ? '☀️ Terang' : '🌙 Gelap';
+}
+$('tombolTema').onclick = () => aturTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+aturTema('light');
+tampil();
+</script>
+</body>
+</html>
